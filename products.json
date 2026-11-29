@@ -1,30 +1,30 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep12",
-   "itemid": "29223288171",
-   "name": "Buzz Netura อาหารเม็ดแมวไร้ธัญพืช 1กก.",
-   "price_old": 999,
-   "price_new": 300,
-   "pct": 70,
-   "image": "img/29223288171.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F19056998%2F29223288171&affiliate_id=15309680219&sub_id=thiangjop-ep12buzz",
-   "sub_id": "thiangjop-ep12",
-   "checked": "2026-11-28"
+   "ep": "ep19",
+   "itemid": "14594617594",
+   "name": "ถุงใส่แก้วเต็มใบ OK 16-22ออนซ์ 1มัด10ห่อ",
+   "price_old": 250,
+   "price_new": 210,
+   "pct": 16,
+   "image": "img/14594617594.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F311530438%2F14594617594&affiliate_id=15309680219&sub_id=thiangjop-ep19cupbag",
+   "sub_id": "thiangjop-ep19",
+   "checked": "2026-11-29"
   },
   {
-   "ep": "ep3",
-   "itemid": "44716624992",
-   "name": "Dr.PONG Fiber XS ไฟเบอร์กลูโคแมนแนน",
-   "price_old": 900,
-   "price_new": 445,
+   "ep": "ep18",
+   "itemid": "43500845599",
+   "name": "Botare ทิชชู่ห่อเขียว หนา4ชั้น 36แพ็ค",
+   "price_old": 138,
+   "price_new": 68,
    "pct": 51,
-   "image": "img/44716624992.png",
-   "url": "thiangjop-ep3fiber (verify PASS 23/11):\nhttps://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F44716624992&affiliate_id=15309680219&sub_id=thiangjop-ep3fiber",
-   "sub_id": "thiangjop-ep3",
-   "checked": "2026-11-28"
+   "image": "img/43500845599.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1469022860%2F43500845599&affiliate_id=15309680219&sub_id=thiangjop-ep18tissue",
+   "sub_id": "thiangjop-ep18",
+   "checked": "2026-11-29"
   }
  ]
 }
