@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep19",
-   "itemid": "14594617594",
-   "name": "ถุงใส่แก้วเต็มใบ OK 16-22ออนซ์ 1มัด10ห่อ",
-   "price_old": 250,
-   "price_new": 210,
-   "pct": 16,
-   "image": "img/14594617594.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F311530438%2F14594617594&affiliate_id=15309680219&sub_id=thiangjop-ep19cupbag",
-   "sub_id": "thiangjop-ep19",
-   "checked": "2026-12-01"
+   "ep": "ep20",
+   "itemid": "49918848582",
+   "name": "Dr.PONG CoQ10 30มก.+วิตามินอี (กด2ฟรี1)",
+   "price_old": 1000,
+   "price_new": 349,
+   "pct": 65,
+   "image": "img/49918848582.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F49918848582&affiliate_id=15309680219&sub_id=thiangjop-ep20coq10",
+   "sub_id": "thiangjop-ep20",
+   "checked": "2026-12-03"
   }
  ]
 }
