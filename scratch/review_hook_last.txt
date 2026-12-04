@@ -1,7 +1,6 @@
-hook เรียกเมื่อ: 82ffc4fa6de41869b8659b1046a192871f9de5fa
-rc: 2
+hook เรียกเมื่อ: d78ab57a10a5208d3425592ce589bb4665be8a73
+rc: 0
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: การอัปเดต updated/checked เป็น 2026-12-01 ดูปกติ แต่ diff ลบสินค้า ep18 ออกทั้ง entry ซึ่งเป็น data loss ที่กระทบหน้าเว็บโดยตรง ควรให้ operator ยืนยันว่าเป็นการเลิกขายโดยเจตนา ก่อน merge
-  · [HIGH] products.json: diff ลบ product entry ของ ep18 (Botare ทิชชู่ห่อเขียว itemid 43500845599) ออกจาก array ทั้งก้อน โดยไม่มี entry ใหม่มาทดแทน — ถ้าไม่ได้ตั้งใจเลิกขายสินค้านี้ นี่คือ data loss เงียบ ๆ ที่ทำให้สินค้าหายจากหน้าเว็บ และ image img/43500845599.jpg จะกลายเป็น orphan (หรือกลับกัน ถ้าลบ entry แต่ยังมีไฟล์ค้าง) ต้องยืนยันว่าเป็นการตั้งใจ deprecate จริง ไม่ใช่ diff ที่ generate ผิดจากการ scrape รอบล่าสุด
-REVIEW GATE: ⛔ ISSUES — 1 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
+ความเห็นรีวิวเวอร์: diff นี้เป็นการอัปเดตข้อมูลสินค้าใน products.json (เปลี่ยน ep, itemid, ชื่อ, ราคา, image, url, sub_id และวันที่) ตรวจแล้วไม่พบข้อบกพร่องที่กระทบการทำงานจริง: โครงสร้าง JSON ยังถูกต้อง (มี comma/วงเล็บครบ), pct 65 สอดคล้องกับ (1000-349)/1000 ≈ 65%, sub_id 'thiangjop-ep20' สอดคล้องกับ ep 'ep20' และ suffix ใน url, ไม่มี secret หลุด ไม่มี injection/path traversal (image เป็น path สัมพัทธ์ปกติ) และไม่มีการทำลายข้อมูลอื่นนอกเหนือจากรายการเดียวที่ตั้งใจแก้ ข้อสังเกตเล็กน้อยที่ไม่ถึงขั้นเป็น finding: ไฟล์เหลือสินค้าเพียงรายการเดียว (อาจตั้งใจ) และ url มี affiliate_id/sub_id ฝังอยู่ซึ่งเป็นข้อมูลปกติของลิงก์ affiliate ไม่ใช่ secret
+REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_13780.json)
