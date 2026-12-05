@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
@@ -12,31 +12,7 @@
    "image": "img/14594617594.jpg",
    "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F311530438%2F14594617594&affiliate_id=15309680219&sub_id=thiangjop-ep19cupbag",
    "sub_id": "thiangjop-ep19",
-   "checked": "2026-12-04"
-  },
-  {
-   "ep": "ep17",
-   "itemid": "40706112206",
-   "name": "ถุงหูหิ้วตรานกแก้วแดง หนาเกรดเอ 1มัด10ห่อ",
-   "price_old": 1200,
-   "price_new": 459,
-   "pct": 62,
-   "image": "img/40706112206.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F54723061%2F40706112206&affiliate_id=15309680219&sub_id=thiangjop-ep17bird",
-   "sub_id": "thiangjop-ep17",
-   "checked": "2026-12-04"
-  },
-  {
-   "ep": "ep12",
-   "itemid": "29223288171",
-   "name": "Buzz Netura อาหารเม็ดแมวไร้ธัญพืช 1กก.",
-   "price_old": 999,
-   "price_new": 300,
-   "pct": 70,
-   "image": "img/29223288171.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F19056998%2F29223288171&affiliate_id=15309680219&sub_id=thiangjop-ep12buzz",
-   "sub_id": "thiangjop-ep12",
-   "checked": "2026-12-04"
+   "checked": "2026-12-05"
   }
  ]
 }
