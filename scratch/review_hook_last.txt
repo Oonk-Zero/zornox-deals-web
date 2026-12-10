@@ -1,8 +1,6 @@
-hook เรียกเมื่อ: d73d8ca4e39f8bea8818941fb0f72c4100504016
-rc: 2
+hook เรียกเมื่อ: dcbbaab1209d86ec9449624f184ab3021a90b1ef
+rc: 0
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff นี้เสี่ยง data loss: ลบสินค้า 2 รายการ (ep17, ep12) ออกจาก products array พร้อม bump วันที่ ซึ่งเข้าข่ายเขียนทับข้อมูลเดิมโดยไม่ตั้งใจ และมีการ stamp 'checked' วันที่ใหม่โดยไม่มีการอัปเดตราคา ทำให้ข้อมูลเก่าดูเหมือนตรวจแล้ว ต้องให้ operator ยืนยันว่าเป็นการลบโดยเจตนาหรือไม่ ก่อน merge
-  · [HIGH] products.json: diff ลบ product 2 รายการออกจาก array (ep17 itemid 40706112206 และ ep12 itemid 29223288171) พร้อมกับอัปเดตแค่ 'updated' เป็น 2026-12-05 ซึ่งดูเหมือนเป็น data loss โดยไม่ตั้งใจ (เช่น regenerate/overwrite จาก source ที่ดึงได้ไม่ครบ) ไม่ใช่การตั้งใจลบ — ถ้าเป็น pipeline ที่เขียนทับไฟล์ทั้งก้อน ข้อมูลสินค้าจะหายเงียบ ๆ และ affiliate link/sub_id ของ ep17/ep12 จะหลุดจากหน้าเว็บทันที ควรยืนยันว่าเป็นการลบโดยเจตนา (เช่น สินค้าหมด) หรือ restore กลับ
-  · [MEDIUM] products.json: product ที่เหลือ (ep19) ถูกอัปเดต 'checked' เป็น 2026-12-05 แต่ไม่ได้แตะ price_old/price_new/pct เลย — ถ้า 'checked' หมายถึง 'ตรวจราคาล่าสุดแล้ว' การ stamp วันที่โดยไม่มีการยืนยันราคาจริงจะทำให้ข้อมูลราคาเก่าดูเหมือน fresh (stale data ที่ดูเหมือน validated) ควรอัปเดต checked เฉพาะเมื่อดึงราคาสำเร็จจริง
-REVIEW GATE: ⛔ ISSUES — 2 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
+ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้าใน products.json ตามปกติ (เปลี่ยน ep, itemid, ชื่อ, ราคา, pct, image, url, sub_id และวันที่) โดยค่า pct=65 สอดคล้องกับการคำนวณส่วนลดจาก 1000→349 (~65.1%) และ sub_id/url สอดคล้องกับ ep20 ไม่พบ secret หลุด ไม่มี injection หรือ path traversal และไม่มีการทำลายโครงสร้างไฟล์เดิม (JSON ยังถูกต้อง) ไม่มีปัญหาที่กระทบการทำงานจริง
+REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_65844.json)
