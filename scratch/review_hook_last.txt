@@ -1,6 +1,8 @@
-hook เรียกเมื่อ: dcbbaab1209d86ec9449624f184ab3021a90b1ef
-rc: 0
+hook เรียกเมื่อ: 76b2960928aea171e2285bdace7419cc5aa6a4f7
+rc: 2
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้าใน products.json ตามปกติ (เปลี่ยน ep, itemid, ชื่อ, ราคา, pct, image, url, sub_id และวันที่) โดยค่า pct=65 สอดคล้องกับการคำนวณส่วนลดจาก 1000→349 (~65.1%) และ sub_id/url สอดคล้องกับ ep20 ไม่พบ secret หลุด ไม่มี injection หรือ path traversal และไม่มีการทำลายโครงสร้างไฟล์เดิม (JSON ยังถูกต้อง) ไม่มีปัญหาที่กระทบการทำงานจริง
-REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_65844.json)
+ความเห็นรีวิวเวอร์: diff นี้เป็นการแทนที่สินค้าเดิมด้วยสินค้าใหม่ ไม่ใช่การเพิ่ม — เสี่ยงทำข้อมูล ep20 หายและเกิด broken reference ในไฟล์/ลิงก์ที่อ้างถึง itemid เดิม ควรยืนยันเจตนาว่าเป็นการ rotate หรือ append ก่อน merge; ค่า pct โดยรวมสอดคล้องกับราคาแต่ควรเช็กว่ามีการคำนวณซ้ำฝั่ง frontend หรือไม่
+  · [HIGH] products.json: การแก้ไขแทนที่สินค้าเดิม (ep20 Dr.PONG) ด้วยสินค้าใหม่ (ep16 Supurra) ในอาร์เรย์ products ทำให้ข้อมูลสินค้าเดิมหายไปทั้งหมด (destructive) ไม่ใช่การเพิ่มรายการ — หากตั้งใจให้มีหลายสินค้าควร append ไม่ใช่ replace; ถ้าเป็น intentional rotation ต้องยืนยันว่าไม่มี consumer ที่อ้างอิง ep20/itemid 49918848582 อยู่ (เช่น image img/49918848582.jpg, sub_id thiangjop-ep20) เพราะจะเกิด broken reference เงียบ ๆ
+  · [MEDIUM] products.json: ค่า pct ไม่สอดคล้องกับ price_old/price_new: Supurra 1000→149 คำนวณได้ 85.1% (ปัดเป็น 85 ใช้ได้) แต่ Buzz Netura 999→300 คำนวณได้ 69.97% ซึ่งระบุ 70 (ยอมรับได้) — อย่างไรก็ตามควรตรวจว่ามี logic ฝั่ง consumer ที่คำนวณ pct เองซ้ำหรือไม่ หากมีจะเกิด mismatch ระหว่างค่าในไฟล์กับค่าที่คำนวณได้ (โดยเฉพาะกรณี 999/300 ที่ round ต่างกันได้)
+REVIEW GATE: ⛔ ISSUES — 2 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
