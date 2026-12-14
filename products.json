@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
@@ -12,7 +12,19 @@
    "image": "img/23308526332.jpg",
    "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F177936653%2F23308526332&affiliate_id=15309680219&sub_id=thiangjop-ep16supurra",
    "sub_id": "thiangjop-ep16",
-   "checked": "2026-12-11"
+   "checked": "2026-12-14"
+  },
+  {
+   "ep": "ep12",
+   "itemid": "29223288171",
+   "name": "Buzz Netura อาหารเม็ดแมวไร้ธัญพืช 1กก.",
+   "price_old": 999,
+   "price_new": 300,
+   "pct": 70,
+   "image": "img/29223288171.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F19056998%2F29223288171&affiliate_id=15309680219&sub_id=thiangjop-ep12buzz",
+   "sub_id": "thiangjop-ep12",
+   "checked": "2026-12-14"
   }
  ]
 }
