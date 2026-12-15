@@ -1,8 +1,8 @@
-hook เรียกเมื่อ: 368952e7dde7630f9963ec708f021cf1a3816290
+hook เรียกเมื่อ: 766b7fca12f8dfe124c892f98a7f470c81a0ba9e
 rc: 2
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff นี้ไม่ได้เป็นแค่ bump วันที่ แต่ลบสินค้า ep12 ออกจาก products array ทั้งรายการ ซึ่งเป็น destructive change ต่อข้อมูลเดิม ถ้าไม่ได้ตั้งใจลบ ต้อง revert ก่อน merge; ส่วน timestamp ที่อัปเดตอย่างเดียวไม่กระทบ logic โดยตรงแต่ทำให้สถานะ 'checked' ของรายการที่เหลือสื่อความหมายคลาดเคลื่อน
-  · [HIGH] products.json: diff ลบ product entry ของ ep12 (itemid 29223288171, Buzz Netura) ออกจาก array ทั้งก้อน แต่ไม่ได้ระบุว่าเป็นการตั้งใจ deprecate — ถ้าเป็นผลจาก script ที่ regenerate ไฟล์แล้ว item หลุด (เช่น filter/ scrape fail) ข้อมูลสินค้าจะหายเงียบ ๆ และลิงก์ affiliate ที่เคยมีจะหายไปด้วย ควรยืนยันว่าเป็นการลบโดยเจตนา
-  · [MEDIUM] products.json: การอัปเดต 'updated' เป็น 2026-12-11 พร้อม 'checked' ของ ep16 แต่ไม่มีการเพิ่ม entry ใหม่หรือเปลี่ยนราคาใด ๆ ทำให้ timestamp ดูเหมือนบ่งชี้ว่ามีการตรวจสอบทั้งชุด ทั้งที่จริง ๆ แล้วแค่ลบรายการหนึ่งออก — อาจทำให้ operator เข้าใจผิดว่าสินค้าทั้งหมดถูก re-check ณ วันนั้น
+ความเห็นรีวิวเวอร์: diff เป็นการเพิ่มสินค้าใหม่และอัปเดตวันที่ ไม่มี secret หลุดหรือ injection แต่พบความไม่สอดคล้องของ sub_id ระหว่างฟิลด์กับ url (เสี่ยง tracking ผิด) และ pct ที่เป็นค่าคงที่ซึ่งอาจไม่ sync กับราคาจริงในอนาคต ควรตรวจ validator ของ schema ก่อน merge
+  · [MEDIUM] products.json: ข้อมูลราคาไม่สอดคล้อง: price_old 999, price_new 300 แต่ pct ระบุ 70 ซึ่งคำนวณจาก (999-300)/999 = 69.97% ≈ 70% นั้นถูกต้อง แต่ควรตรวจว่าผู้บริโภคคำนวณ pct จาก price_old/price_new จริงหรือ hardcode — หากมี logic คำนวณซ้ำที่อื่นจะได้ 70 ตรงกัน แต่ถ้า price เปลี่ยนในอนาคต pct จะค้างเก่า (ข้อมูลพังเงียบ) แนะนำให้ตรวจว่ามี validator ตรวจ pct = round((old-new)/old*100) หรือไม่
+  · [MEDIUM] products.json: sub_id ของรายการใหม่คือ "thiangjop-ep12" แต่ url มี sub_id="thiangjop-ep12buzz" ไม่ตรงกัน — อาจทำให้ tracking/attribution ผิดรายการ หรือเกิด duplicate sub_id กับรายการอื่นในอนาคต ควรตรวจว่าฟิลด์ sub_id ต้องตรงกับ query param ใน url หรือไม่
 REVIEW GATE: ⛔ ISSUES — 2 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน

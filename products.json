@@ -1,30 +1,18 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep16",
-   "itemid": "23308526332",
-   "name": "Supurra โพรไบโอติกส์ 1แถม1 (รวม2ขวด)",
+   "ep": "ep20",
+   "itemid": "49918848582",
+   "name": "Dr.PONG CoQ10 30มก.+วิตามินอี (กด2ฟรี1)",
    "price_old": 1000,
-   "price_new": 149,
-   "pct": 85,
-   "image": "img/23308526332.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F177936653%2F23308526332&affiliate_id=15309680219&sub_id=thiangjop-ep16supurra",
-   "sub_id": "thiangjop-ep16",
-   "checked": "2026-12-14"
-  },
-  {
-   "ep": "ep12",
-   "itemid": "29223288171",
-   "name": "Buzz Netura อาหารเม็ดแมวไร้ธัญพืช 1กก.",
-   "price_old": 999,
-   "price_new": 300,
-   "pct": 70,
-   "image": "img/29223288171.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F19056998%2F29223288171&affiliate_id=15309680219&sub_id=thiangjop-ep12buzz",
-   "sub_id": "thiangjop-ep12",
-   "checked": "2026-12-14"
+   "price_new": 349,
+   "pct": 65,
+   "image": "img/49918848582.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F49918848582&affiliate_id=15309680219&sub_id=thiangjop-ep20coq10",
+   "sub_id": "thiangjop-ep20",
+   "checked": "2026-12-15"
   }
  ]
 }
