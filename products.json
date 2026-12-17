@@ -1,18 +1,30 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep20",
-   "itemid": "49918848582",
-   "name": "Dr.PONG CoQ10 30มก.+วิตามินอี (กด2ฟรี1)",
-   "price_old": 1000,
-   "price_new": 349,
-   "pct": 65,
-   "image": "img/49918848582.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F49918848582&affiliate_id=15309680219&sub_id=thiangjop-ep20coq10",
-   "sub_id": "thiangjop-ep20",
-   "checked": "2026-12-15"
+   "ep": "ep19",
+   "itemid": "14594617594",
+   "name": "ถุงใส่แก้วเต็มใบ OK 16-22ออนซ์ 1มัด10ห่อ",
+   "price_old": 250,
+   "price_new": 210,
+   "pct": 16,
+   "image": "img/14594617594.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F311530438%2F14594617594&affiliate_id=15309680219&sub_id=thiangjop-ep19cupbag",
+   "sub_id": "thiangjop-ep19",
+   "checked": "2026-12-17"
+  },
+  {
+   "ep": "ep9",
+   "itemid": "28681494277",
+   "name": "หูฟัง i16 Type-C สายถัว",
+   "price_old": 119,
+   "price_new": 59,
+   "pct": 50,
+   "image": "img/28681494277.png",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1445766984%2F28681494277&affiliate_id=15309680219&sub_id=thiangjop-ep9earphone\n(คอม% เช็คในแอปตอนแท็ก · anchor จริง 119→59 -50% ตาม Shopee)",
+   "sub_id": "thiangjop-ep9",
+   "checked": "2026-12-17"
   }
  ]
 }
