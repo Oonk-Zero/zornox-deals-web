@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
@@ -12,31 +12,7 @@
    "image": "img/40706112206.jpg",
    "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F54723061%2F40706112206&affiliate_id=15309680219&sub_id=thiangjop-ep17bird",
    "sub_id": "thiangjop-ep17",
-   "checked": "2026-12-23"
-  },
-  {
-   "ep": "ep11",
-   "itemid": "53853749259",
-   "name": "ยาสีฟัน usmile Optical White 2.0 ม่วง",
-   "price_old": 568,
-   "price_new": 184,
-   "pct": 68,
-   "image": "img/53853749259.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F461338392%2F53853749259&affiliate_id=15309680219&sub_id=thiangjop-ep11usmile",
-   "sub_id": "thiangjop-ep11",
-   "checked": "2026-12-23"
-  },
-  {
-   "ep": "ep4",
-   "itemid": "3700960125",
-   "name": "น้ำยาบ้วนปาก Dentiste' 100มล.",
-   "price_old": 165,
-   "price_new": 109,
-   "pct": 34,
-   "image": "img/3700960125.png",
-   "url": "thiangjop-ep4dentiste (verify PASS 23/11):\nhttps://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F61795905%2F3700960125&affiliate_id=15309680219&sub_id=thiangjop-ep4dentiste",
-   "sub_id": "thiangjop-ep4",
-   "checked": "2026-12-23"
+   "checked": "2026-12-26"
   }
  ]
 }

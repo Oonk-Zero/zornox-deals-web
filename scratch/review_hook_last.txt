@@ -1,6 +1,9 @@
-hook เรียกเมื่อ: 9fd3aaa219afa7ce71895e40b993f4bc5b887a16
-rc: 0
+hook เรียกเมื่อ: 9d41f52dbd050821f9fbbfd3021b086ad74b2a8e
+rc: 2
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้าใน products.json เท่านั้น (เปลี่ยนรายการ ep12 เป็น ep20 และเพิ่ม ep11) โครงสร้าง JSON ยังถูกต้อง ฟิลด์ครบทุกตัว ค่า pct คำนวณสอดคล้องกับ price_old/price_new (1000→349 ≈ 65%, 568→184 ≈ 68%) URL เป็นลิงก์ affiliate เดิมของช่อง ไม่มี secret หลุด ไม่มี path traversal หรือ injection และไม่มีการลบ/ทำลายข้อมูลส่วนอื่นของไฟล์ ไม่พบข้อบกพร่องที่กระทบการทำงานจริง
-REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_61324.json)
+ความเห็นรีวิวเวอร์: พบปัญหาจริง 1 จุดหลักคือ url ของรายการ ep4 มีข้อความ verify ปนอยู่หน้าลิงก์ ทำให้ affiliate link ใช้งานไม่ได้ และมี newline ในค่า JSON นอกจากนี้รายการ ep20 เดิมถูก overwrite ด้วย ep17 (สินค้าหายจาก feed) และต้องตรวจสอบไฟล์รูป .png ของ ep4 ว่า exist จริง
+  · [HIGH] products.json: รายการ ep4 (itemid 3700960125) มี field "url" ปนข้อความ "thiangjop-ep4dentiste (verify PASS 23/11):\n" นำหน้า URL จริง ทำให้ลิงก์ affiliate ใช้งานไม่ได้ (broken link) และมี newline ฝังในค่า JSON — น่าจะเกิดจากการ paste ข้อความ verify ลงไปใน field โดยไม่ตั้งใจ ต้องลบ prefix ออกให้เหลือเฉพาะ URL
+  · [MEDIUM] products.json: รายการแรกถูกเขียนทับจาก ep20 (Dr.PONG CoQ10, itemid 49918848582) เป็น ep17 (ถุงหูหิ้ว, itemid 40706112206) แทนที่จะเพิ่มรายการใหม่ ทำให้สินค้า ep20 หายไปจาก feed เงียบ ๆ — ตรวจสอบว่าเป็นการตั้งใจ rotate หรือข้อมูลเดิมถูกทำลาย
+  · [MEDIUM] products.json: field "image" ของ ep4 ชี้ไปที่ "img/3700960125.png" (นามสกุล .png) ขณะที่รายการอื่นใช้ .jpg — ต้องยืนยันว่าไฟล์ .png มีอยู่จริงใน repo มิฉะนั้นรูปจะ 404
+REVIEW GATE: ⛔ ISSUES — 3 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
