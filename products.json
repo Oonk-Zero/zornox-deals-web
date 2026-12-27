@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep17",
-   "itemid": "40706112206",
-   "name": "ถุงหูหิ้วตรานกแก้วแดง หนาเกรดเอ 1มัด10ห่อ",
-   "price_old": 1200,
-   "price_new": 459,
-   "pct": 62,
-   "image": "img/40706112206.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F54723061%2F40706112206&affiliate_id=15309680219&sub_id=thiangjop-ep17bird",
-   "sub_id": "thiangjop-ep17",
-   "checked": "2026-12-26"
+   "ep": "ep13",
+   "itemid": "51556078511",
+   "name": "Dr.PONG แอปเปิ้ลไซเดอร์เม็ด ACV 20% 750มก.",
+   "price_old": 1000,
+   "price_new": 367,
+   "pct": 63,
+   "image": "img/51556078511.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F51556078511&affiliate_id=15309680219&sub_id=thiangjop-ep13acv",
+   "sub_id": "thiangjop-ep13",
+   "checked": "2026-12-27"
   }
  ]
 }
