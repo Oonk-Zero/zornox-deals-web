@@ -1,8 +1,6 @@
-hook เรียกเมื่อ: 566962ae0ef4754e49abbf89e4c2e12ef50c9175
-rc: 2
+hook เรียกเมื่อ: 594fa3cc643a761758a543ae9e57d8e6ee0ef986
+rc: 0
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff นี้ไม่ได้แค่ bump วันที่ แต่ลบสินค้า 2 ใน 3 รายการออกจาก products.json โดยไม่มีรายการทดแทน ถ้าไม่ได้ตั้งใจถอดสินค้าจริงถือเป็น data loss เงียบ ๆ และกระทบลิงก์ affiliate เดิม ควรตรวจสอบสคริปต์ที่ generate ไฟล์นี้ว่า merge หรือ overwrite และตรวจต้นตอ url ที่มีข้อความปนเปื้อนก่อนตัดสินใจ
-  · [HIGH] products.json: diff ลบสินค้า 2 รายการออกจาก products array โดยสิ้นเชิง (ep11 ยาสีฟัน usmile และ ep4 น้ำยาบ้วนปาก Dentiste') เหลือเพียง 1 รายการ (ep17) และไม่มีการเพิ่มรายการใหม่มาทดแทน — ถ้าเป็นสคริปต์อัปเดตที่เขียนทับทั้งไฟล์ (overwrite) แทนการ merge จะทำให้ข้อมูลสินค้าเดิมหายเงียบ ๆ และหน้าเว็บ/ลิงก์ affiliate ของ ep11, ep4 กลายเป็น dead link ทันที ต้องยืนยันว่าเป็นการตั้งใจถอดสินค้าจริง ไม่ใช่บั๊กของ pipeline ที่เขียนทับ array
-  · [MEDIUM] products.json: การลบ ep4 พร้อมกับ url ที่มีข้อความปนเปื้อน 'thiangjop-ep4dentiste (verify PASS 23/11):\n' อยู่หน้า URL จริง — ถ้าลบเพราะเป็นข้อมูลเสีย ควรตรวจว่ามีรายการอื่นในไฟล์หรือ pipeline ต้นทางที่ยังสร้าง url รูปแบบนี้ซ้ำ (ข้อความ + newline ฝังใน field url) เพราะจะทำให้ลิงก์ใช้งานไม่ได้และอาจหลุดเข้าไปใน HTML attribute
-REVIEW GATE: ⛔ ISSUES — 2 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
+ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้าใน products.json ตามปกติ (เปลี่ยน ep/itemid/ชื่อ/ราคา/ลิงก์ affiliate และวันที่ updated/checked) ค่า pct 63 ตรงกับ (1000-367)/1000 ≈ 63.3% และ sub_id ใน url ตรงกับฟิลด์ sub_id ไม่พบ secret หลุด, injection, path traversal หรือการทำลายข้อมูลเดิม ไม่มีปัญหาที่กระทบการทำงานจริง
+REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_19348.json)
