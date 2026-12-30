@@ -1,6 +1,9 @@
-hook เรียกเมื่อ: 594fa3cc643a761758a543ae9e57d8e6ee0ef986
-rc: 0
+hook เรียกเมื่อ: 8377270db10f1efdbaaf14811e89d7fcbccc8d72
+rc: 2
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้าใน products.json ตามปกติ (เปลี่ยน ep/itemid/ชื่อ/ราคา/ลิงก์ affiliate และวันที่ updated/checked) ค่า pct 63 ตรงกับ (1000-367)/1000 ≈ 63.3% และ sub_id ใน url ตรงกับฟิลด์ sub_id ไม่พบ secret หลุด, injection, path traversal หรือการทำลายข้อมูลเดิม ไม่มีปัญหาที่กระทบการทำงานจริง
-REVIEW GATE: PASS ✅ (receipt: C:\Users\User\AppData\Local\Temp\review_gate_receipt_19348.json)
+ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้า ไม่มี secret หลุดหรือ path traversal แต่มีจุดเสี่ยงจริง 3 ข้อ: ลำดับ ep ใน array ไม่เรียง (ep11 ต่อท้าย ep13) ซึ่งกระทบถ้าโค้ดพึ่งลำดับ, sub_id ใน url ไม่ตรงกับ field sub_id (thiangjop-ep11usmile vs thiangjop-ep11) ทำให้ affiliate tracking ผิดกลุ่ม, และต้องยืนยันว่าไฟล์รูป img/53853749259.jpg มีอยู่จริง
+  · [MEDIUM] products.json: รายการใหม่ ep11 ถูกเพิ่มต่อท้าย array หลัง ep13 (บรรทัด 16-27) ทำให้ลำดับ episode ในไฟล์ไม่เรียงตามที่คาด (ep13 → ep11) หากโค้ดฝั่งเว็บ/สคริปต์ render หรือ build อาศัยลำดับใน array เป็นลำดับการแสดงผลหรือ index อ้างอิง รายการจะโผล่ผิดตำแหน่งหรือ index เดิมเลื่อน ควรยืนยันว่ามีการ sort ด้วย ep ก่อนแสดงผล
+  · [MEDIUM] products.json: sub_id ของรายการใหม่เป็น "thiangjop-ep11" แต่ url มี sub_id=thiangjop-ep11usmile (บรรทัด 24-25) ไม่ตรงกับรายการ ep13 ที่ url ใช้ sub_id ตรงกับ field sub_id (thiangjop-ep13) — ถ้าใช้ sub_id นี้ track affiliate conversion ข้อมูลจะไปรวม/แยกผิดกลุ่ม และถ้ามี validation เทียบ url กับ field จะ fail
+  · [MEDIUM] products.json: price_old=568, price_new=184, pct=68 คำนวณแล้ว (568-184)/568 = 67.6% ปัดเป็น 68 ถูกต้อง แต่ไม่มีการยืนยันว่า image "img/53853749259.jpg" มีอยู่จริงใน repo — ถ้าไฟล์รูปไม่มี จะเป็น broken image เงียบ ๆ บนหน้าเว็บ (ตรวจสอบไม่ได้จาก diff นี้)
+REVIEW GATE: ⛔ ISSUES — 3 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
