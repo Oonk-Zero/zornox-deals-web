@@ -1,9 +1,9 @@
-hook เรียกเมื่อ: 8377270db10f1efdbaaf14811e89d7fcbccc8d72
+hook เรียกเมื่อ: 1d109bfb2a6c08234bd6ae72aea6eca8eff10795
 rc: 2
 
 ส่งรีวิว DeepSeek: 1 ไฟล์ (products.json) ...
-ความเห็นรีวิวเวอร์: diff เป็นการอัปเดตข้อมูลสินค้า ไม่มี secret หลุดหรือ path traversal แต่มีจุดเสี่ยงจริง 3 ข้อ: ลำดับ ep ใน array ไม่เรียง (ep11 ต่อท้าย ep13) ซึ่งกระทบถ้าโค้ดพึ่งลำดับ, sub_id ใน url ไม่ตรงกับ field sub_id (thiangjop-ep11usmile vs thiangjop-ep11) ทำให้ affiliate tracking ผิดกลุ่ม, และต้องยืนยันว่าไฟล์รูป img/53853749259.jpg มีอยู่จริง
-  · [MEDIUM] products.json: รายการใหม่ ep11 ถูกเพิ่มต่อท้าย array หลัง ep13 (บรรทัด 16-27) ทำให้ลำดับ episode ในไฟล์ไม่เรียงตามที่คาด (ep13 → ep11) หากโค้ดฝั่งเว็บ/สคริปต์ render หรือ build อาศัยลำดับใน array เป็นลำดับการแสดงผลหรือ index อ้างอิง รายการจะโผล่ผิดตำแหน่งหรือ index เดิมเลื่อน ควรยืนยันว่ามีการ sort ด้วย ep ก่อนแสดงผล
-  · [MEDIUM] products.json: sub_id ของรายการใหม่เป็น "thiangjop-ep11" แต่ url มี sub_id=thiangjop-ep11usmile (บรรทัด 24-25) ไม่ตรงกับรายการ ep13 ที่ url ใช้ sub_id ตรงกับ field sub_id (thiangjop-ep13) — ถ้าใช้ sub_id นี้ track affiliate conversion ข้อมูลจะไปรวม/แยกผิดกลุ่ม และถ้ามี validation เทียบ url กับ field จะ fail
-  · [MEDIUM] products.json: price_old=568, price_new=184, pct=68 คำนวณแล้ว (568-184)/568 = 67.6% ปัดเป็น 68 ถูกต้อง แต่ไม่มีการยืนยันว่า image "img/53853749259.jpg" มีอยู่จริงใน repo — ถ้าไฟล์รูปไม่มี จะเป็น broken image เงียบ ๆ บนหน้าเว็บ (ตรวจสอบไม่ได้จาก diff นี้)
+ความเห็นรีวิวเวอร์: พบปัญหาจริง 2 จุดระดับ HIGH ที่ฟิลด์ url ของ ep9 และ ep3 มีข้อความโน้ตปนเข้าไปในค่า URL ทำให้ลิงก์ affiliate ใช้งานไม่ได้/พัง และมีอักขระ % ที่ไม่ได้ encode ใน sub_id นอกจากนี้ควรยืนยันว่าการแทนที่รายการ ep13 ด้วย ep19 เป็นเจตนา ไม่ใช่ข้อมูลเดิมหายเงียบ ๆ
+  · [HIGH] products.json: ฟิลด์ url ของสินค้า ep9 (itemid 28681494277) มีข้อความโน้ตต่อท้าย URL หลัง \n คือ "(คอม% เช็คในแอปตอนแท็ก · anchor จริง 119→59 -50% ตาม Shopee)" ทำให้ URL เสีย ลิงก์ affiliate จะพัง/redirect ผิด และมีอักขระ % ที่ไม่ได้ encode อยู่ใน query string (sub_id) ซึ่งอาจทำให้ Shopee ตีความ sub_id ผิดหรือปฏิเสธลิงก์
+  · [HIGH] products.json: ฟิลด์ url ของสินค้า ep3 (itemid 44716624992) ขึ้นต้นด้วยข้อความโน้ต "thiangjop-ep3fiber (verify PASS 23/11):\n" ก่อน URL จริง ทำให้ค่า url ไม่ใช่ URL ที่ใช้งานได้ (ลิงก์ affiliate ใช้งานไม่ได้เลย) และข้อความโน้ตหลุดเข้าไปในข้อมูล production
+  · [MEDIUM] products.json: การเพิ่มรายการ ep9 และ ep3 ต่อท้าย array ทำให้ลำดับสินค้าไม่เรียงตาม ep (ep19, ep11, ep9, ep3) และรายการ ep13 (itemid 51556078511) ถูกเขียนทับด้วย ep19 ในตำแหน่งแรก — ตรวจสอบว่าเป็นการตั้งใจลบ/แทนที่ ep13 จริงหรือไม่ เพราะข้อมูลสินค้าเดิมหายไปเงียบ ๆ (ไม่เห็นการลบ ep13 ในส่วนอื่นของ diff)
 REVIEW GATE: ⛔ ISSUES — 3 ข้อต้องแก้หรือแจ้งเหตุผลก่อนปิดงาน
