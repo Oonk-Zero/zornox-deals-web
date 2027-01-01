@@ -1,18 +1,42 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "channel": "เถียงจบได้ของ",
  "products": [
   {
-   "ep": "ep20",
-   "itemid": "49918848582",
-   "name": "Dr.PONG CoQ10 30มก.+วิตามินอี (กด2ฟรี1)",
+   "ep": "ep16",
+   "itemid": "23308526332",
+   "name": "Supurra โพรไบโอติกส์ 1แถม1 (รวม2ขวด)",
    "price_old": 1000,
-   "price_new": 349,
-   "pct": 65,
-   "image": "img/49918848582.jpg",
-   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F49918848582&affiliate_id=15309680219&sub_id=thiangjop-ep20coq10",
-   "sub_id": "thiangjop-ep20",
-   "checked": "2026-12-31"
+   "price_new": 149,
+   "pct": 85,
+   "image": "img/23308526332.jpg",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F177936653%2F23308526332&affiliate_id=15309680219&sub_id=thiangjop-ep16supurra",
+   "sub_id": "thiangjop-ep16",
+   "checked": "2027-01-01"
+  },
+  {
+   "ep": "ep9",
+   "itemid": "28681494277",
+   "name": "หูฟัง i16 Type-C สายถัว",
+   "price_old": 119,
+   "price_new": 59,
+   "pct": 50,
+   "image": "img/28681494277.png",
+   "url": "https://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F1445766984%2F28681494277&affiliate_id=15309680219&sub_id=thiangjop-ep9earphone\n(คอม% เช็คในแอปตอนแท็ก · anchor จริง 119→59 -50% ตาม Shopee)",
+   "sub_id": "thiangjop-ep9",
+   "checked": "2027-01-01"
+  },
+  {
+   "ep": "ep3",
+   "itemid": "44716624992",
+   "name": "Dr.PONG Fiber XS ไฟเบอร์กลูโคแมนแนน",
+   "price_old": 900,
+   "price_new": 445,
+   "pct": 51,
+   "image": "img/44716624992.png",
+   "url": "thiangjop-ep3fiber (verify PASS 23/11):\nhttps://s.shopee.co.th/an_redir?origin_link=https%3A%2F%2Fshopee.co.th%2Fproduct%2F6583190%2F44716624992&affiliate_id=15309680219&sub_id=thiangjop-ep3fiber",
+   "sub_id": "thiangjop-ep3",
+   "checked": "2027-01-01"
   }
  ]
 }
